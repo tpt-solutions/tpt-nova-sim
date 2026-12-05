@@ -8,7 +8,7 @@ License: MIT OR Apache-2.0 · (c) TPT Solutions · Edition 2024 · Determinism: 
 - [x] README, CONTRIBUTING (dual-license contribution clause)
 - [ ] Git deps on TPT-Solutions: tpt-nova (>=0.4,<0.6), tpt-kinetix, tpt-math, tpt-anima (optional feature), tpt-nova-drivers, tpt-strata
 - [x] deny.toml: allow MIT/BSD-2/BSD-3/ISC/Zlib/BSL-1.0 (+Apache-2.0 only when dual with MIT); ban GPL/AGPL/LGPL/MPL/SSPL
-- [ ] CI: fmt, clippy, test, cargo-deny, Linux + Windows + macOS
+- [x] CI: fmt, clippy, test, cargo-deny, Linux + Windows + macOS (verified green on run 47517449817, commit 9f76262)
 - [x] vectis-domain.toml
 - [x] schemas/components.nova.json, schemas/events.nova.json
 - [x] drivers/ directory
