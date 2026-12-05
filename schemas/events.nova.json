@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tpt-solutions/tpt-nova-sim/schemas/events.nova.json",
+  "title": "tpt-nova-sim events",
+  "description": "Event schemas written to the replay log by tpt-nova-sim-replay (spec §4.3).",
+  "$defs": {
+    "ReplayHeader": {
+      "type": "object",
+      "required": ["magic", "format_version", "tick_duration_ns", "seed"],
+      "properties": {
+        "magic": { "const": "TPTNSIM" },
+        "format_version": { "type": "integer", "const": 1 },
+        "tick_duration_ns": { "type": "integer", "minimum": 1 },
+        "seed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "TickFrame": {
+      "type": "object",
+      "required": ["tick", "deltas", "inputs"],
+      "properties": {
+        "tick": { "type": "integer", "minimum": 0 },
+        "deltas": {
+          "type": "array",
+          "description": "Entity state deltas relative to the previous frame, delta-encoded.",
+          "items": {
+            "type": "object",
+            "required": ["entity", "component", "value"],
+            "properties": {
+              "entity": { "type": "integer", "minimum": 0 },
+              "component": { "type": "string" },
+              "value": { "type": "array", "items": { "type": "number" } }
+            }
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["channel", "payload"],
+            "properties": {
+              "channel": { "type": "string" },
+              "payload": { "type": "array", "items": { "type": "number" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}

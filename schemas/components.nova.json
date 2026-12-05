@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tpt-solutions/tpt-nova-sim/schemas/components.nova.json",
+  "title": "tpt-nova-sim components",
+  "description": "Component schemas registered with tpt-nova by tpt-nova-sim. Mirrors spec §4.",
+  "$defs": {
+    "Vec3": {
+      "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+    },
+    "Quat": {
+      "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
+      "description": "[x, y, z, w]"
+    },
+    "SimTime": {
+      "type": "object",
+      "required": ["current_tick", "tick_duration_ns", "time_scale", "is_rewinding", "is_paused"],
+      "properties": {
+        "current_tick": { "type": "integer", "minimum": 0 },
+        "tick_duration_ns": { "type": "integer", "minimum": 1 },
+        "time_scale": { "type": "number", "minimum": 0 },
+        "is_rewinding": { "type": "boolean" },
+        "is_paused": { "type": "boolean" }
+      }
+    },
+    "TimeAnchor": {
+      "type": "object",
+      "required": ["entity", "local_time_scale"],
+      "properties": {
+        "entity": { "type": "integer", "minimum": 0 },
+        "local_time_scale": { "type": "number", "minimum": 0 }
+      }
+    },
+    "LidarSensor": {
+      "type": "object",
+      "required": ["position", "orientation", "scan_rate_hz", "max_range", "angular_resolution"],
+      "properties": {
+        "position": { "$ref": "#/$defs/Vec3" },
+        "orientation": { "$ref": "#/$defs/Quat" },
+        "scan_rate_hz": { "type": "number", "exclusiveMinimum": 0 },
+        "max_range": { "type": "number", "exclusiveMinimum": 0 },
+        "angular_resolution": { "type": "number", "exclusiveMinimum": 0 },
+        "last_scan": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "CameraSensor": {
+      "type": "object",
+      "required": ["position", "orientation", "fov", "resolution", "output_format"],
+      "properties": {
+        "position": { "$ref": "#/$defs/Vec3" },
+        "orientation": { "$ref": "#/$defs/Quat" },
+        "fov": { "type": "number", "exclusiveMinimum": 0 },
+        "resolution": {
+          "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2
+        },
+        "output_format": { "enum": ["Rgb", "Depth", "Segmentation", "Normal"] }
+      }
+    },
+    "ImuSensor": {
+      "type": "object",
+      "required": ["position", "orientation", "accel_noise", "gyro_noise"],
+      "properties": {
+        "position": { "$ref": "#/$defs/Vec3" },
+        "orientation": { "$ref": "#/$defs/Quat" },
+        "accel_noise": { "$ref": "#/$defs/Vec3" },
+        "gyro_noise": { "$ref": "#/$defs/Vec3" }
+      }
+    },
+    "ReplayRecorder": {
+      "type": "object",
+      "required": ["is_recording", "output_path", "compression"],
+      "properties": {
+        "is_recording": { "type": "boolean" },
+        "output_path": { "type": "string" },
+        "compression": { "enum": ["None", "Fast", "Best"] }
+      }
+    },
+    "ReplayPlayer": {
+      "type": "object",
+      "required": ["is_playing", "playback_speed", "current_tick", "total_ticks"],
+      "properties": {
+        "is_playing": { "type": "boolean" },
+        "playback_speed": { "type": "number", "exclusiveMinimum": 0 },
+        "current_tick": { "type": "integer", "minimum": 0 },
+        "total_ticks": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "RlAgent": {
+      "type": "object",
+      "required": ["policy_id", "observation_space", "action_space", "cumulative_reward", "is_done"],
+      "properties": {
+        "policy_id": { "type": "string" },
+        "observation_space": { "type": "object" },
+        "action_space": { "type": "object" },
+        "cumulative_reward": { "type": "number" },
+        "is_done": { "type": "boolean" }
+      }
+    },
+    "BehaviorTree": {
+      "type": "object",
+      "required": ["root_node", "current_state"],
+      "properties": {
+        "root_node": { "type": "integer", "minimum": 0 },
+        "blackboard": { "type": "object" },
+        "current_state": { "enum": ["Ready", "Running", "Success", "Failure"] }
+      }
+    },
+    "TimeSeriesSource": {
+      "type": "object",
+      "required": ["uri", "time_column", "current_row", "is_streaming"],
+      "properties": {
+        "uri": { "type": "string", "examples": ["strata://local/data.telemetry", "file:///data/run.csv"] },
+        "time_column": { "type": "string" },
+        "current_row": { "type": "integer", "minimum": 0 },
+        "is_streaming": { "type": "boolean" }
+      }
+    },
+    "DataBinding": {
+      "type": "object",
+      "required": ["source_entity", "target_component", "mapping"],
+      "properties": {
+        "source_entity": { "type": "integer", "minimum": 0 },
+        "target_component": { "type": "string" },
+        "mapping": {
+          "type": "object", "additionalProperties": { "type": "string" },
+          "description": "source column -> target field"
+        }
+      }
+    }
+  }
+}

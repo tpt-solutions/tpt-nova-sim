@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "tpt-nova-sim-py"
+description = "Python bindings for tpt-nova-sim"
+requires-python = ">=3.9"
+license = { text = "MIT OR Apache-2.0" }
+readme = "../../README.md"
+dynamic = ["version"]
+
+[tool.maturin]
+features = ["extension-module"]
+module-name = "tpt_nova_sim_py"

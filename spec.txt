@@ -2,7 +2,7 @@ Design Spec 04 — tpt-nova-sim
 Project: tpt-nova-sim
 Role: Simulation-specific runtime extensions for tpt-nova
 Layer: Layer 5 (Domain Extension)
-License: MIT
+License: MIT OR Apache-2.0 (dual)
 Dependency policy: No Apache-only dependencies
 Status: Draft v0.1
 Primary target: Linux-first, cross-platform by construction
@@ -250,9 +250,9 @@ importers = ["urdf", "point_cloud", "strata", "rosbag", "sensor_calibration"]
 nova = ">=0.4.0,<0.6.0"
 
 7. Strict Dependency Policy
-License: MIT only
-Allowed: MIT, BSD-2-Clause, BSD-3-Clause, ISC, Zlib, BSL-1.0
-Banned: Apache-2.0 (unless dual-licensed with MIT), GPL-, AGPL-, LGPL-, MPL-, SSPL
+License: MIT OR Apache-2.0 (dual). Apache-2.0 is permitted because the project is dual-licensed with MIT.
+Allowed: MIT, Apache-2.0 (only as part of MIT OR Apache-2.0), BSD-2-Clause, BSD-3-Clause, ISC, Zlib, BSL-1.0
+Banned: Apache-2.0-only dependencies (no MIT alternative), GPL-, AGPL-, LGPL-, MPL-, SSPL
 Specific Crate Choices
 Time-series data: tpt-strata (first-party columnar format; replaces arrow/parquet, avoiding the Apache-only dependency trap). CSV via a strictly MIT/BSD parser.
 URDF/Robotics: Custom lightweight parser or strictly MIT XML parser (quick-xml is MIT).

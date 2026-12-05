@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/tpt-nova-sim",
+    "crates/tpt-nova-sim-time",
+    "crates/tpt-nova-sim-sensors",
+    "crates/tpt-nova-sim-replay",
+    "crates/tpt-nova-sim-agents",
+    "crates/tpt-nova-sim-datasets",
+    "crates/tpt-nova-sim-importers",
+    "crates/tpt-nova-sim-py",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+authors = ["TPT Solutions"]
+repository = "https://github.com/tpt-solutions/tpt-nova-sim"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# target-lexicon (pulled in by pyo3-build-config) is Apache-2.0 WITH LLVM-exception, which the
+# licence policy bans. This MIT-only, API-compatible replacement is patched in instead.
+# Pinned to a commit so the build is reproducible. See deny.toml for the matching source allowance.
+[patch.crates-io]
+target-lexicon = { git = "https://github.com/tpt-solutions/target-lexicon-mit", rev = "297f442a451c1406252bb428702eecc5be596473" }

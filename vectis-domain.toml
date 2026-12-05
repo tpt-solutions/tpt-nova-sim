@@ -1,0 +1,19 @@
+# vectis-domain.toml — Vectis domain manifest for tpt-nova-sim (spec §6)
+
+[domain]
+name = "sim"
+crate = "tpt-nova-sim"
+version = "0.1.0"
+
+[schemas]
+components = "schemas/components.nova.json"
+events = "schemas/events.nova.json"
+
+[drivers]
+directory = "drivers"
+
+[assets]
+importers = ["urdf", "point_cloud", "strata", "rosbag", "sensor_calibration"]
+
+[compatibility]
+nova = ">=0.4.0,<0.6.0"

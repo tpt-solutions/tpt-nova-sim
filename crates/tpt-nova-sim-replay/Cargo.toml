@@ -1,0 +1,15 @@
+[package]
+name = "tpt-nova-sim-replay"
+description = "Deterministic event logging, storage, and playback for tpt-nova-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+tpt-nova-sim-time = { version = "0.1.0", path = "../tpt-nova-sim-time" }
+
+[lints]
+workspace = true

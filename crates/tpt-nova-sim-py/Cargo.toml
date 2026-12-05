@@ -1,0 +1,26 @@
+[package]
+name = "tpt-nova-sim-py"
+description = "Python (PyO3) Gymnasium-style bindings for tpt-nova-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "tpt_nova_sim_py"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Enabled by maturin when building the Python wheel. Leave off for `cargo test`, which links
+# against libpython instead.
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+tpt-nova-sim-agents = { version = "0.1.0", path = "../tpt-nova-sim-agents" }
+tpt-nova-sim-time = { version = "0.1.0", path = "../tpt-nova-sim-time" }
+pyo3 = "0.30"
+
+[lints]
+workspace = true
