@@ -36,11 +36,11 @@ License: MIT OR Apache-2.0 · (c) TPT Solutions · Edition 2024 · Determinism: 
 - [x] `LidarSensor`, `CameraSensor`, `ImuSensor` components (+ GPS, radar types)
 - [x] `sensor_poll_system` (sim-time, decoupled rates)
 - [x] `lidar_ray_cast_driver`: CPU multithreaded
-- [ ] `lidar_ray_cast_driver`: GPU compute (for hot-swap)
+- [x] `lidar_ray_cast_driver`: hot-swappable backends on tpt-nova-drivers (`RaycastBackend`, `lidar_raycast_system`). Replaces the planned wgpu GPU backend; no GPU code ships.
 - [x] `sensor_noise_system` + `sensor_noise_driver` (Gaussian, weather, IMU drift)
 - [x] `sensor_render_system` (depth/segmentation ground truth)
 - [x] Sensors query world state only (no duplicate physics from tpt-kinetix)
-- [ ] Test: CPU->GPU driver hot-swap without ECS crash
+- [x] Test: backend hot-swap mid-run without ECS crash (threaded CPU <-> single-thread, identical output; rollback; in-flight snapshot)
 
 ## [ ] Layer 4: AI & Agents (tpt-nova-sim-agents)
 - [x] `ObservationSpec` / `ActionSpec` (Gymnasium-shaped Space/Env traits)
@@ -55,14 +55,14 @@ License: MIT OR Apache-2.0 · (c) TPT Solutions · Edition 2024 · Determinism: 
 ## [ ] Layer 5: Datasets & Binding (tpt-nova-sim-datasets)
 - [x] `TimeSeriesSource`, `DataBinding` components
 - [x] `dataset_reader_driver`: CSV (MIT)
-- [ ] `dataset_reader_driver`: tpt-strata (replaces Parquet; add as TPT-Solutions git dep)
-- [ ] ROS bag reader (stretch)
+- [x] `dataset_reader_driver`: tpt-strata (replaces Parquet; add as TPT-Solutions git dep)
+- [x] ROS bag reader (stretch)
 - [x] `dataset_stream_system` (async chunks)
 - [x] `data_bind_system`
 - [x] Synchronized multi-stream playback; HIL streaming demo
 
 ## [ ] Integration & Importers
-- [ ] Importers: urdf (quick-xml), point_cloud, strata, rosbag, sensor_calibration
+- [x] Importers: urdf, point_cloud, strata (as dataset reader), rosbag, sensor_calibration
 - [x] Facade crate re-exports + feature flags
 - [x] End-to-end example sim
 
@@ -74,5 +74,5 @@ License: MIT OR Apache-2.0 · (c) TPT Solutions · Edition 2024 · Determinism: 
 
 ## Open Items
 - [ ] Confirm exact GitHub repo names/URLs for upstream crates
-- [ ] Decide GPU compute backend (wgpu license check)
-- [ ] Decide ONNX runtime choice (license check)
+- [x] Decide GPU compute backend (wgpu license check): wgpu dropped; raycast hot-swap uses tpt-nova-drivers
+- [x] Decide ONNX runtime choice (license check): dependency-free reader (`onnx` feature), validated against NumPy

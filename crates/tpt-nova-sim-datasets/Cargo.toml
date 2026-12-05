@@ -9,6 +9,9 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+# Zero-dependency columnar engine (MIT OR Apache-2.0). Pinned to a commit. Only the core crate is
+# used; the Parquet bridge is not, because parquet is Apache-2.0 only.
+tpt-strata = { version = "0.1.0", git = "https://github.com/tpt-solutions/tpt-strata", rev = "d85079b660d81e72b0c7eea300b57c2069c40584" }
 
 [lints]
 workspace = true

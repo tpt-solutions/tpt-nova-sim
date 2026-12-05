@@ -5,9 +5,13 @@
 //! then apply configurable noise. They never simulate physics themselves. Sampling is driven by
 //! simulation ticks through [`RateClock`], never by wall-clock time.
 
+pub mod raycast_driver;
 mod scene;
 mod sensors;
 
+pub use raycast_driver::{
+    LidarRayRequest, LidarRayResult, RaycastBackend, lidar_raycast_system, register_cpu_backends,
+};
 pub use scene::{CpuRaycastDriver, Hit, LidarRaycastDriver, Primitive, RayScene, Scene};
 pub use sensors::{
     CameraFrame, CameraSensor, GpsFix, GpsSensor, ImageFormat, ImuReading, ImuSensor, LidarSensor,

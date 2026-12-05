@@ -8,6 +8,10 @@ license.workspace = true
 authors.workspace = true
 repository.workspace = true
 
+[features]
+# ONNX policy inference with a built-in reader for a float32 op subset. No dependencies. Off by default.
+onnx = []
+
 [dependencies]
 tpt-nova-sim-time = { version = "0.1.0", path = "../tpt-nova-sim-time" }
 

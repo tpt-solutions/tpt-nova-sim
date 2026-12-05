@@ -2,13 +2,14 @@
 //! Real-world time-series ingestion and binding (spec §4.5).
 //!
 //! * [`TimeSeriesSource`] and [`DataBinding`] are the ECS-facing components.
-//! * [`DatasetReaderDriver`] is the hot-swappable file-format reader. CSV is implemented;
-//!   tpt-strata and ROS bag readers are not yet wired in (see TODO).
+//! * [`DatasetReaderDriver`] is the hot-swappable file-format reader. CSV and tpt-strata tables
+//!   are implemented; ROS bag streaming is not (see TODO).
 //! * [`DatasetStream`] reads chunks on a background thread so the simulation never blocks on I/O.
 //! * [`data_bind_system`] maps row values onto component fields.
 //! * [`SyncPlayer`] plays several streams in lock-step on a shared time axis (HIL playback).
 
 pub mod csv;
+pub mod strata;
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -109,9 +110,11 @@ pub fn open_source(
 ) -> Result<Box<dyn DatasetReaderDriver>, DatasetError> {
     let uri = source.uri.as_str();
     if let Some(rest) = uri.strip_prefix("strata://") {
-        return Err(DatasetError::UnsupportedFormat(format!(
-            "tpt-strata reader is not wired up yet (requested strata://{rest})"
-        )));
+        // strata://<path>: the file is CSV text read through tpt-strata's parser.
+        let path = rest.strip_prefix("local/").unwrap_or(rest);
+        return Ok(Box::new(strata::StrataReader::parse_csv(
+            &std::fs::read_to_string(path)?,
+        )?));
     }
     let path = if let Some(p) = uri.strip_prefix("file://") {
         // file:///C:/x.csv -> C:/x.csv
@@ -372,9 +375,10 @@ mod tests {
             current_row: 0,
             is_streaming: false,
         };
+        // A missing strata:// file is an I/O error, not an unsupported format.
         assert!(matches!(
-            open_source(&src("strata://local/data.telemetry")),
-            Err(DatasetError::UnsupportedFormat(_))
+            open_source(&src("strata://local/no-such-file.telemetry")),
+            Err(DatasetError::Io(_))
         ));
         assert!(matches!(
             open_source(&src("ftp://x/y.csv")),

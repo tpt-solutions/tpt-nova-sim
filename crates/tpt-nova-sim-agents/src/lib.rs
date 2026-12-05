@@ -9,6 +9,8 @@
 //! * [`BehaviorTree`] and its evaluation driver live in the [`behavior`] module.
 
 pub mod behavior;
+#[cfg(feature = "onnx")]
+pub mod onnx;
 
 use std::fmt;
 
@@ -28,9 +30,14 @@ pub type Observation = Vec<f64>;
 #[derive(Debug, Clone, PartialEq)]
 pub enum AgentError {
     InvalidSpace(&'static str),
-    DimensionMismatch { expected: usize, got: usize },
+    DimensionMismatch {
+        expected: usize,
+        got: usize,
+    },
     ActionOutOfSpace,
     InvalidClock(&'static str),
+    /// A policy model could not be loaded or run.
+    Model(String),
 }
 
 impl fmt::Display for AgentError {
@@ -44,6 +51,7 @@ impl fmt::Display for AgentError {
                 write!(f, "action is not contained in the action space")
             }
             AgentError::InvalidClock(why) => write!(f, "invalid clock: {why}"),
+            AgentError::Model(why) => write!(f, "policy model error: {why}"),
         }
     }
 }

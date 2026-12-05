@@ -10,6 +10,8 @@ repository.workspace = true
 
 [dependencies]
 tpt-nova-sim-time = { version = "0.1.0", path = "../tpt-nova-sim-time" }
+tpt-nova-ecs = { version = "0.1.0", git = "https://github.com/tpt-solutions/tpt-nova", rev = "2ff71ab973ec20d17402c193d1d1962ac27e29e6" }
+tpt-nova-drivers = { version = "0.1.0", git = "https://github.com/tpt-solutions/tpt-nova", rev = "2ff71ab973ec20d17402c193d1d1962ac27e29e6" }
 
 [lints]
 workspace = true

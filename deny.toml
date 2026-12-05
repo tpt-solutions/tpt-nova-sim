@@ -33,5 +33,11 @@ deny = [
 unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
-# Only the MIT-licensed target-lexicon replacement used by [patch.crates-io] in Cargo.toml.
-allow-git = ["https://github.com/tpt-solutions/target-lexicon-mit"]
+# Git sources allowed: the MIT-licensed target-lexicon replacement (patched in Cargo.toml) and the
+# zero-dependency tpt-strata core crate (used by tpt-nova-sim-datasets), and the tpt-nova ECS and
+# tpt-nova-drivers crates (used by tpt-nova-sim-sensors for hot-swappable raycast backends).
+allow-git = [
+    "https://github.com/tpt-solutions/target-lexicon-mit",
+    "https://github.com/tpt-solutions/tpt-strata",
+    "https://github.com/tpt-solutions/tpt-nova",
+]

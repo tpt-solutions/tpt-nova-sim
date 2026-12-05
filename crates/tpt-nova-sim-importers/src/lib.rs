@@ -5,10 +5,13 @@
 //! * [`point_cloud`]: ASCII PLY and XYZ point clouds.
 //! * [`calibration`]: camera intrinsics, distortion, and extrinsics.
 //!
-//! Strata and ROS bag importers are not implemented yet; see `TODO.md`.
+//! * [`rosbag`]: ROS 1 bag files (uncompressed, format 2.0).
+//!
+//! A strata importer is not implemented yet; see `TODO.md`.
 
 pub mod calibration;
 pub mod point_cloud;
+pub mod rosbag;
 pub mod urdf;
 pub mod xml;
 
